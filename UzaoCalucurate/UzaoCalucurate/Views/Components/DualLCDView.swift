@@ -44,6 +44,7 @@ struct DualLCDView: View {
                     .padding(.horizontal, 12)
                     .padding(.vertical, 8)
                     .lineLimit(2)
+                    .minimumScaleFactor(0.6)
                     .multilineTextAlignment(.leading)
                     .frame(maxWidth: .infinity, alignment: .leading)
             }

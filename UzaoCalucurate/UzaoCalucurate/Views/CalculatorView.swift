@@ -27,15 +27,28 @@ struct CalculatorView: View {
                 .ignoresSafeArea()
             
             VStack(spacing: 0) {
-                // Badge Button (Top Right)
+                // 見積もりモード切替 (Top Left) / Badge Button (Top Right)
                 HStack {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Toggle("見積もりモード", isOn: $brain.estimateModeEnabled)
+                            .font(.system(size: 14, weight: .medium))
+                            .fixedSize()
+                            .accessibilityIdentifier("estimateModeToggle")
+                        Text(brain.stats.summary)
+                            .font(.system(size: 11))
+                    }
+                    .foregroundColor(Color(red: 0.85, green: 0.83, blue: 0.78))
+                    .tint(Color(red: 1.0, green: 0.6, blue: 0.2))
+                    .padding(.leading, 20)
+                    .padding(.top, 10)
+                    
                     Spacer()
                     Button(action: {
                         showBadges = true
                     }) {
                         Image(systemName: "rosette")
                             .font(.system(size: 24))
-                            .foregroundColor(Color(red: 0.85, green: 0.83, blue: 0.78))
+                            .foregroundColor(Color(red: 0.2, green: 0.2, blue: 0.2))
                             .padding(12)
                             .background(
                                 Circle()
@@ -44,6 +57,7 @@ struct CalculatorView: View {
                                     .shadow(color: Color.black.opacity(0.3), radius: 3, x: 3, y: 3)
                             )
                     }
+                    .accessibilityLabel("バッジ一覧")
                     .padding(.trailing, 20)
                     .padding(.top, 10)
                 }
