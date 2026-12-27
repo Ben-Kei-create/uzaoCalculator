@@ -1,0 +1,3 @@
+/* ATT prompt shown on English devices. */
+"NSUserTrackingUsageDescription" = "We use the advertising identifier to show ads that are more relevant to you. Every feature of the app remains available if you decline.";
+"CFBundleDisplayName" = "UzaCal";

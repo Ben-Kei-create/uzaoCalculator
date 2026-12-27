@@ -7,6 +7,7 @@ import SwiftUI
 
 struct SettingsView: View {
     @ObservedObject var brain: UzaoBrain
+    @ObservedObject var consent: AdConsentManager
     let onSkins: () -> Void
 
     @AppStorage(SettingsKey.use3D) private var use3D = true
@@ -54,6 +55,12 @@ struct SettingsView: View {
                 Section("その他") {
                     Button("遊び方の説明をもう一度見る") { hasSeenOnboarding = false }
                         .foregroundColor(.white)
+                    if consent.isPrivacyOptionsRequired {
+                        Button("広告のプライバシー設定") {
+                            Task { await consent.presentPrivacyOptions() }
+                        }
+                        .foregroundColor(.white)
+                    }
                     Button("記録をすべてリセット", role: .destructive) { confirmReset = true }
                 }
                 .listRowBackground(SheetStyle.card)

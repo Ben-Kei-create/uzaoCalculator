@@ -2,6 +2,15 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<!--
+	  App-owned privacy manifest.
+	  UserDefaults (CA92.1): progress, badges, settings stay on device.
+	  Tracking / collected data for Google AdMob are declared by the SDK's own
+	  PrivacyInfo.xcprivacy. This app requests ATT and falls back to
+	  non-personalized ads when tracking is denied. Do not list AdMob serving
+	  domains here: NSPrivacyTrackingDomains would be blocked when ATT is denied
+	  and banners would fail to load.
+	-->
 	<key>NSPrivacyTracking</key>
 	<false/>
 	<key>NSPrivacyTrackingDomains</key>
