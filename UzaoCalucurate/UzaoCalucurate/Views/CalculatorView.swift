@@ -86,7 +86,7 @@ struct CalculatorView: View {
                 // AdMob バナー (320x50)
                 Group {
                     if consent.canShowAds {
-                        BannerAdView()
+                        BannerAdView(makeRequest: { consent.makeAdRequest() })
                     } else {
                         Color.clear
                     }
@@ -145,7 +145,7 @@ struct CalculatorView: View {
             case .badges:
                 BadgeListView(badges: brain.badges)
             case .settings:
-                SettingsView(brain: brain, onSkins: {
+                SettingsView(brain: brain, consent: consent, onSkins: {
                     activeSheet = nil
                     Task { @MainActor in
                         try? await Task.sleep(nanoseconds: 450_000_000)

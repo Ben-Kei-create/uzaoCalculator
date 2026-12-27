@@ -1,0 +1,3 @@
+/* ATT prompt shown on Japanese devices. */
+"NSUserTrackingUsageDescription" = "お客様に合った広告を表示するために、端末の広告識別子を利用します。許可しなくてもアプリはすべての機能をご利用いただけます。";
+"CFBundleDisplayName" = "UzaCal";
